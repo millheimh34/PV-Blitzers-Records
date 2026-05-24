@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PV Blitzers – League Record Book</title>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:   #0d1b2a;
+      --gold:   #c9a84c;
+      --gold2:  #e8c96a;
+      --red:    #b22222;
+      --light:  #f4f1ea;
+      --mid:    #ddd5c0;
+      --text:   #1a1a1a;
+      --muted:  #666;
+    }
+
+    body {
+      font-family: 'Source Sans 3', sans-serif;
+      background: var(--light);
+      color: var(--text);
+      padding: 0 0 60px;
+    }
+
+    /* ── HEADER ── */
+    header {
+      background: var(--navy);
+      padding: 36px 24px 28px;
+      text-align: center;
+      border-bottom: 4px solid var(--gold);
+    }
+    header .league-label {
+      font-family: 'Oswald', sans-serif;
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+    header h1 {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(28px, 6vw, 52px);
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      line-height: 1.1;
+    }
+    header h1 span { color: var(--gold); }
+    header .subtitle {
+      margin-top: 10px;
+      font-size: 13px;
+      color: var(--mid);
+      letter-spacing: 1px;
+    }
+
+    /* ── RECORDS HELD BANNER ── */
+    .held-section {
+      background: var(--navy);
+      border-top: 1px solid rgba(201,168,76,0.25);
+      padding: 28px 24px 32px;
+    }
+    .held-section h2 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 13px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .held-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+    .held-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(201,168,76,0.3);
+      border-radius: 6px;
+      padding: 10px 18px;
+      text-align: center;
+      min-width: 130px;
+    }
+    .held-card .owner { font-family: 'Oswald', sans-serif; color: #fff; font-size: 15px; font-weight: 600; }
+    .held-card .count { color: var(--gold); font-size: 22px; font-family: 'Oswald', sans-serif; font-weight: 700; line-height: 1; margin-top: 2px; }
+    .held-card .label { color: var(--mid); font-size: 10px; letter-spacing: 1px; text-transform: uppercase; margin-top: 2px; }
+
+    /* ── MAIN CONTENT ── */
+    .container { max-width: 960px; margin: 0 auto; padding: 0 16px; }
+
+    /* ── SECTION HEADERS ── */
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 36px 0 14px;
+    }
+    .section-header .icon {
+      background: var(--navy);
+      color: var(--gold);
+      font-size: 18px;
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .section-header h2 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 20px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--navy);
+      border-bottom: 2px solid var(--gold);
+      padding-bottom: 4px;
+      flex: 1;
+    }
+
+    /* ── TABLES ── */
+    .record-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      background: #fff;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+      margin-bottom: 8px;
+    }
+    .record-table thead tr {
+      background: var(--navy);
+    }
+    .record-table thead th {
+      font-family: 'Oswald', sans-serif;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      padding: 11px 14px;
+      text-align: left;
+      font-weight: 600;
+    }
+    .record-table thead th:not(:first-child) { text-align: center; }
+
+    .record-table tbody tr {
+      border-bottom: 1px solid #eee;
+      transition: background 0.15s;
+    }
+    .record-table tbody tr:last-child { border-bottom: none; }
+    .record-table tbody tr:hover { background: #faf7f0; }
+
+    .record-table td {
+      padding: 11px 14px;
+      vertical-align: middle;
+    }
+    .record-table td:not(:first-child) { text-align: center; }
+
+    .record-name {
+      font-weight: 600;
+      color: var(--navy);
+    }
+    .record-value {
+      font-family: 'Oswald', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--red);
+    }
+    .record-holder {
+      font-weight: 600;
+      color: var(--navy);
+    }
+    .record-year {
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .gold-badge {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--navy);
+      font-family: 'Oswald', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 3px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 600px) {
+      .record-table { font-size: 13px; }
+      .record-table td, .record-table th { padding: 9px 10px; }
+      .held-card { min-width: 110px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="league-label">Est. 2011 · 15 Seasons</div>
+  <h1>PV Blitzers<br><span>League Record Book</span></h1>
+  <div class="subtitle">All-Time Records Through the 2025 Season</div>
+</header>
+
+<!-- Records Held -->
+<div class="held-section">
+  <h2>Total Records Held</h2>
+  <div class="held-grid">
+    <div class="held-card"><div class="owner">Hogan Millheim</div><div class="count">8</div><div class="label">Records</div></div>
+    <div class="held-card"><div class="owner">Jake Degenshein</div><div class="count">4</div><div class="label">Records</div></div>
+    <div class="held-card"><div class="owner">Ryan McCourry</div><div class="count">3</div><div class="label">Records</div></div>
+    <div class="held-card"><div class="owner">Matt Mikesic</div><div class="count">2</div><div class="label">Records</div></div>
+    <div class="held-card"><div class="owner">Stephen Sturm</div><div class="count">1</div><div class="label">Records</div></div>
+    <div class="held-card"><div class="owner">Jace Tagert</div><div class="count">1</div><div class="label">Records</div></div>
+    <div class="held-card"><div class="owner">Michael Yannantuono</div><div class="count">1</div><div class="label">Records</div></div>
+    <div class="held-card"><div class="owner">Vince Zulli</div><div class="count">1</div><div class="label">Records</div></div>
+    <div class="held-card"><div class="owner">Bryan Camuso</div><div class="count">1</div><div class="label">Records</div></div>
+    <div class="held-card"><div class="owner">Frank Whitton</div><div class="count">1</div><div class="label">Records</div></div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- WINS -->
+  <div class="section-header"><div class="icon">🏆</div><h2>Win Records</h2></div>
+  <table class="record-table">
+    <thead><tr><th>Record</th><th>Mark</th><th>Year</th><th>Record Holder</th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="record-name">Longest Win Streak, All Time</td>
+        <td class="record-value">13 Games</td>
+        <td class="record-year">2022</td>
+        <td class="record-holder">Bryan Camuso</td>
+      </tr>
+      <tr>
+        <td class="record-name">Most Wins in a Season, All Time</td>
+        <td class="record-value">14 Wins</td>
+        <td class="record-year">2011</td>
+        <td class="record-holder">Jace Tagert</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- TEAM SCORING -->
+  <div class="section-header"><div class="icon">📊</div><h2>Team Scoring</h2></div>
+  <table class="record-table">
+    <thead><tr><th>Record</th><th>Mark</th><th>Year</th><th>Record Holder</th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="record-name">Most Points – Single Week <span class="gold-badge">All Time</span></td>
+        <td class="record-value">260 Pts</td>
+        <td class="record-year">2019</td>
+        <td class="record-holder">Matt Mikesic</td>
+      </tr>
+      <tr>
+        <td class="record-name">Most Points – Season Average <span class="gold-badge">All Time</span></td>
+        <td class="record-value">151.47 PPG</td>
+        <td class="record-year">2013</td>
+        <td class="record-holder">Jake Degenshein</td>
+      </tr>
+      <tr>
+        <td class="record-name">Margin of Victory – Single Week</td>
+        <td class="record-value">169 Pts</td>
+        <td class="record-year">2018</td>
+        <td class="record-holder">Hogan Millheim</td>
+      </tr>
+      <tr>
+        <td class="record-name">Margin of Victory – Season (Min. 6 Wins)</td>
+        <td class="record-value">55.8 Pts</td>
+        <td class="record-year">2019</td>
+        <td class="record-holder">Hogan Millheim</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- OFFENSIVE -->
+  <div class="section-header"><div class="icon">⚔️</div><h2>Offensive Points</h2></div>
+  <table class="record-table">
+    <thead><tr><th>Record</th><th>Mark</th><th>Year</th><th>Record Holder</th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="record-name">Most Offensive Points – Single Week</td>
+        <td class="record-value">231 Pts</td>
+        <td class="record-year">2019</td>
+        <td class="record-holder">Matt Mikesic</td>
+      </tr>
+      <tr>
+        <td class="record-name">Most Offensive Points – Season Average</td>
+        <td class="record-value">128.6 PPG</td>
+        <td class="record-year">2024</td>
+        <td class="record-holder">Frank Whitton</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- KICKING -->
+  <div class="section-header"><div class="icon">🦵</div><h2>Kicking</h2></div>
+  <table class="record-table">
+    <thead><tr><th>Record</th><th>Mark</th><th>Year</th><th>Record Holder</th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="record-name">Most Kicking Points – Single Week</td>
+        <td class="record-value">26 Pts</td>
+        <td class="record-year">2024</td>
+        <td class="record-holder">Stephen Sturm</td>
+      </tr>
+      <tr>
+        <td class="record-name">Most Kicking Points – Season Average</td>
+        <td class="record-value">11.35 PPG</td>
+        <td class="record-year">2024</td>
+        <td class="record-holder">Hogan Millheim</td>
+      </tr>
+      <tr>
+        <td class="record-name">Most Field Goals in a Season</td>
+        <td class="record-value">41 FGs</td>
+        <td class="record-year">2023</td>
+        <td class="record-holder">Michael Yannantuono</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- DEFENSE -->
+  <div class="section-header"><div class="icon">🛡️</div><h2>Defensive Points</h2></div>
+  <table class="record-table">
+    <thead><tr><th>Record</th><th>Mark</th><th>Year</th><th>Record Holder</th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="record-name">Most Defensive Points – Single Week</td>
+        <td class="record-value">55 Pts</td>
+        <td class="record-year">2012 &amp; 2019</td>
+        <td class="record-holder">McCourry / H. Millheim / Zulli</td>
+      </tr>
+      <tr>
+        <td class="record-name">Most Defensive Points – Season Average</td>
+        <td class="record-value">26.87 PPG</td>
+        <td class="record-year">2019</td>
+        <td class="record-holder">Hogan Millheim</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- TOUCHDOWNS -->
+  <div class="section-header"><div class="icon">🏈</div><h2>Touchdowns</h2></div>
+  <table class="record-table">
+    <thead><tr><th>Record</th><th>Mark</th><th>Year</th><th>Record Holder</th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="record-name">Most Touchdowns – Single Week</td>
+        <td class="record-value">14 TDs</td>
+        <td class="record-year">2013</td>
+        <td class="record-holder">Jake Degenshein</td>
+      </tr>
+      <tr>
+        <td class="record-name">Most Touchdowns – Season Average</td>
+        <td class="record-value">6.82 TDs/Wk</td>
+        <td class="record-year">2013</td>
+        <td class="record-holder">Jake Degenshein</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- PASSING -->
+  <div class="section-header"><div class="icon">✈️</div><h2>Passing Yards</h2></div>
+  <table class="record-table">
+    <thead><tr><th>Record</th><th>Mark</th><th>Year</th><th>Record Holder</th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="record-name">Most Passing Yards – Single Week</td>
+        <td class="record-value">539 Yds</td>
+        <td class="record-year">2020</td>
+        <td class="record-holder">Hogan Millheim</td>
+      </tr>
+      <tr>
+        <td class="record-name">Most Passing Yards – Season Average</td>
+        <td class="record-value">342 Yds/Wk</td>
+        <td class="record-year">2013</td>
+        <td class="record-holder">Jake Degenshein</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- RUSHING -->
+  <div class="section-header"><div class="icon">💨</div><h2>Rushing Yards</h2></div>
+  <table class="record-table">
+    <thead><tr><th>Record</th><th>Mark</th><th>Year</th><th>Record Holder</th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="record-name">Most Rushing Yards – Single Week</td>
+        <td class="record-value">438 Yds</td>
+        <td class="record-year">2022</td>
+        <td class="record-holder">Ryan McCourry</td>
+      </tr>
+      <tr>
+        <td class="record-name">Most Rushing Yards – Season Average</td>
+        <td class="record-value">238.35 Yds/Wk</td>
+        <td class="record-year">2025</td>
+        <td class="record-holder">Hogan Millheim</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- RECEIVING -->
+  <div class="section-header"><div class="icon">🙌</div><h2>Receiving Yards</h2></div>
+  <table class="record-table">
+    <thead><tr><th>Record</th><th>Mark</th><th>Year</th><th>Record Holder</th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="record-name">Most Receiving Yards – Single Week</td>
+        <td class="record-value">634 Yds</td>
+        <td class="record-year">2017</td>
+        <td class="record-holder">Ryan McCourry</td>
+      </tr>
+      <tr>
+        <td class="record-name">Most Receiving Yards – Season Average</td>
+        <td class="record-value">359.75 Yds/Wk</td>
+        <td class="record-year">2018</td>
+        <td class="record-holder">Hogan Millheim</td>
+      </tr>
+    </tbody>
+  </table>
+
+</div><!-- /container -->
+</body>
+</html>
